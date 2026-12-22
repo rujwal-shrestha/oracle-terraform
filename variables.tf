@@ -27,3 +27,7 @@ variable "public_subnet_cidr" {
 #   type    = bool
 #   default = false
 # }
+
+variable "ssh_public_key" {
+  type = string
+}

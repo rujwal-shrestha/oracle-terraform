@@ -8,3 +8,10 @@ module "vcn" {
 #   private_subnet_cidr = var.private_subnet_cidr
 #   enable_nat_gateway  = var.enable_nat_gateway
 }
+
+module "vm" {
+  source         = "./modules/vm"
+  compartment_id = var.compartment_id
+  subnet_id      = module.vcn.public_subnet_id
+  ssh_public_key = var.ssh_public_key
+}
